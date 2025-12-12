@@ -16,7 +16,7 @@ data:
 
     # Send metrics to New Relic via remote write
     remote_write:
-      - url: "https://metric-api.newrelic.com/prometheus/v1/write?prometheus_server=demo-cluster"
+      - url: "https://metric-api.eu.newrelic.com/prometheus/v1/write?prometheus_server=eu-north-1-grafana-dpacheconr"
         bearer_token_file: /etc/secrets/newrelic/license-key
         queue_config:
           capacity: 10000

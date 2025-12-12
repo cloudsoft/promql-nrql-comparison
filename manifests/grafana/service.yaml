@@ -5,6 +5,10 @@ metadata:
   namespace: monitoring
   labels:
     app: grafana
+  annotations:
+    # Specify the load balancer scheme as internet-facing to create a public-facing Network Load Balancer (NLB)
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+    service.beta.kubernetes.io/load-balancer-source-ranges: 94.175.199.34/32
 spec:
   type: LoadBalancer
   ports:
@@ -14,3 +18,6 @@ spec:
       protocol: TCP
   selector:
     app: grafana
+  # Specify the new load balancer class for NLB as part of EKS Auto Mode feature
+  # For clusters with Auto Mode enabled, this field can be omitted as it's the default
+  loadBalancerClass: eks.amazonaws.com/nlb

@@ -16,10 +16,11 @@ prometheus:
     enabled: false  # Using standard Prometheus scraping
 
 # Controller configuration
-controller:
-  replicaCount: 1
+# Note: schema changed, not using 'controller' as top-level element
+#       https://artifacthub.io/packages/helm/cert-manager/cert-manager
+replicaCount: 1
 
-  resources:
+resources:
     requests:
       cpu: 10m
       memory: 32Mi
@@ -27,8 +28,8 @@ controller:
       cpu: 100m
       memory: 128Mi
 
-  # Prometheus metrics configuration
-  podAnnotations:
+# Prometheus metrics configuration
+podAnnotations:
     prometheus.io/scrape: "true"
     prometheus.io/port: "9402"
     prometheus.io/path: "/metrics"
